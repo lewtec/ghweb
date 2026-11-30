@@ -114,23 +114,6 @@ const EXT_TO_LANG: Record<string, string> = {
   make: 'make',
   diff: 'diff',
   patch: 'diff',
-  // languages limn does not ship
-  m: 'plain',
-  mm: 'plain',
-  fs: 'plain',
-  fsx: 'plain',
-  pl: 'plain',
-  pm: 'plain',
-  ex: 'plain',
-  exs: 'plain',
-  erl: 'plain',
-  hs: 'plain',
-  lhs: 'plain',
-  clj: 'plain',
-  cljs: 'plain',
-  elm: 'plain',
-  wasm: 'plain',
-  wat: 'plain',
 };
 
 const BASENAME_TO_LANG: Record<string, string> = {
@@ -139,24 +122,17 @@ const BASENAME_TO_LANG: Record<string, string> = {
   makefile: 'make',
   gnumakefile: 'make',
   'cmakelists.txt': 'cmake',
-  'cargo.toml': 'toml',
   'cargo.lock': 'toml',
   'go.mod': 'go',
-  'go.sum': 'plain',
   gemfile: 'rb',
   rakefile: 'rb',
   podfile: 'rb',
   brewfile: 'rb',
   procfile: 'yaml',
-  '.gitignore': 'plain',
-  '.dockerignore': 'plain',
   '.env': 'ini',
   '.env.example': 'ini',
   '.eslintrc': 'json',
   '.prettierrc': 'json',
-  'tsconfig.json': 'json',
-  'package.json': 'json',
-  'composer.json': 'json',
 };
 
 /**
