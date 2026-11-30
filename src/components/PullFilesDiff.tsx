@@ -30,6 +30,7 @@ import { cn } from '@/lib/cls';
 import { GithubMarkdown } from '@/components/GithubMarkdown';
 import { normalizeGithubPatch, patchFileNames } from '@/lib/githubPatch';
 import { buildDiffFile } from '@/lib/buildDiffFile';
+import { limnDiffHighlighter } from '@/lib/limnHighlighter';
 import { getWebOrigin } from '@/lib/auth';
 import { githubBlobUrl } from '@/lib/permalinks';
 import { STORE_AND_NETWORK } from '@/lib/relayPolicy';
@@ -262,6 +263,7 @@ function SafeDiffView({
     <DiffView
       diffFile={diffFile}
       extendData={extendData}
+      registerHighlighter={limnDiffHighlighter}
       diffViewMode={mode === 'split' ? DiffModeEnum.Split : DiffModeEnum.Unified}
       diffViewTheme={theme}
       /* no wrap: long lines use library overflow-x-auto scroll containers */

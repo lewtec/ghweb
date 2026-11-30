@@ -424,7 +424,7 @@ select.opacity-100 option {
   color-scheme: inherit;
 }
 
-/* Full-file code browser (hljs tokens; GitHub-ish light/dark) */
+/* Code tokens (limn; GitHub light/dark palettes) */
 .ghweb-code {
   background-color: var(--color-base-100);
   color: var(--color-base-content);
@@ -444,49 +444,90 @@ select.opacity-100 option {
 .ghweb-code-line-active .ghweb-code-content {
   background-color: color-mix(in oklab, var(--color-primary) 12%, transparent);
 }
-.ghweb-code-light .hljs-keyword,
-.ghweb-code-light .hljs-selector-tag,
-.ghweb-code-light .hljs-title.function_ {
-  color: #d73a49;
+.ghweb-code-light,
+.diff-tailwindcss-wrapper[data-theme='light'] {
+  --limn-kwd: #cf222e;
+  --limn-type: #953800;
+  --limn-const: #0550ae;
+  --limn-num: #0550ae;
+  --limn-str: #0a3069;
+  --limn-esc: #cf222e;
+  --limn-cmnt: #6e7781;
+  --limn-func: #8250df;
+  --limn-var: #0550ae;
+  --limn-prop: #0550ae;
+  --limn-oper: #cf222e;
+  --limn-punct: #57606a;
+  --limn-section: #0550ae;
+  --limn-ins: #116329;
+  --limn-del: #82071e;
+  --limn-err: #82071e;
 }
-.ghweb-code-light .hljs-string,
-.ghweb-code-light .hljs-attr {
-  color: #032f62;
+.ghweb-code-dark,
+.diff-tailwindcss-wrapper[data-theme='dark'] {
+  --limn-kwd: #ff7b72;
+  --limn-type: #ffa657;
+  --limn-const: #79c0ff;
+  --limn-num: #79c0ff;
+  --limn-str: #a5d6ff;
+  --limn-esc: #ff7b72;
+  --limn-cmnt: #8b949e;
+  --limn-func: #d2a8ff;
+  --limn-var: #79c0ff;
+  --limn-prop: #79c0ff;
+  --limn-oper: #ff7b72;
+  --limn-punct: #8b949e;
+  --limn-section: #79c0ff;
+  --limn-ins: #7ee787;
+  --limn-del: #ffa198;
+  --limn-err: #ffa198;
 }
-.ghweb-code-light .hljs-comment,
-.ghweb-code-light .hljs-quote {
-  color: #6a737d;
+.limn-kwd {
+  color: var(--limn-kwd);
 }
-.ghweb-code-light .hljs-number,
-.ghweb-code-light .hljs-literal {
-  color: #005cc5;
+.limn-type {
+  color: var(--limn-type);
 }
-.ghweb-code-light .hljs-built_in,
-.ghweb-code-light .hljs-type {
-  color: #6f42c1;
+.limn-const {
+  color: var(--limn-const);
 }
-.ghweb-code-light .hljs-title.class_ {
-  color: #6f42c1;
+.limn-num {
+  color: var(--limn-num);
 }
-.ghweb-code-dark .hljs-keyword,
-.ghweb-code-dark .hljs-selector-tag {
-  color: #ff7b72;
+.limn-str {
+  color: var(--limn-str);
 }
-.ghweb-code-dark .hljs-string,
-.ghweb-code-dark .hljs-attr {
-  color: #a5d6ff;
+.limn-esc {
+  color: var(--limn-esc);
 }
-.ghweb-code-dark .hljs-comment,
-.ghweb-code-dark .hljs-quote {
-  color: #8b949e;
+.limn-cmnt {
+  color: var(--limn-cmnt);
+  font-style: italic;
 }
-.ghweb-code-dark .hljs-number,
-.ghweb-code-dark .hljs-literal {
-  color: #79c0ff;
+.limn-func {
+  color: var(--limn-func);
 }
-.ghweb-code-dark .hljs-built_in,
-.ghweb-code-dark .hljs-type,
-.ghweb-code-dark .hljs-title.class_,
-.ghweb-code-dark .hljs-title.function_ {
-  color: #d2a8ff;
+.limn-var {
+  color: var(--limn-var);
+}
+.limn-prop {
+  color: var(--limn-prop);
+}
+.limn-oper {
+  color: var(--limn-oper);
+}
+.limn-punct {
+  color: var(--limn-punct);
+}
+.limn-section {
+  color: var(--limn-section);
+}
+.limn-ins {
+  color: var(--limn-ins);
+}
+.limn-del {
+  color: var(--limn-del);
+}
+.limn-err {
+  color: var(--limn-err);
 }

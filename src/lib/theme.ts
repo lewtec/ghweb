@@ -34,7 +34,7 @@ export function resolveTheme(
 
 /**
  * Prefer live `data-theme` on <html> (what the user sees); fall back to resolve.
- * Use this for DiffView / hljs theme classes — never raw prefers-color-scheme alone.
+ * Use this for DiffView / code token themes — never raw prefers-color-scheme alone.
  */
 export function getResolvedTheme(): ResolvedTheme {
   if (typeof document !== 'undefined') {

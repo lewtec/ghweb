@@ -8,6 +8,11 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, 'src'),
+      // Keep tests on the same limn-backed diff highlighter as the app.
+      '@git-diff-view/lowlight': path.resolve(
+        __dirname,
+        'src/lib/limnHighlighter.ts',
+      ),
     },
   },
   test: {
