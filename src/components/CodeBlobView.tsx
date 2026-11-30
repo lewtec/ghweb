@@ -158,7 +158,7 @@ export function CodeBlobView({
                   </td>
                   <td className="ghweb-code-content px-3 py-0 align-top whitespace-pre">
                     <code
-                      className="hljs bg-transparent"
+                      className="bg-transparent"
                       dangerouslySetInnerHTML={{
                         __html: html || ' ',
                       }}

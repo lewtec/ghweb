@@ -1,23 +1,23 @@
 /**
- * Map a file path to a highlight.js / lowlight language id for @git-diff-view.
+ * Map a file path to a limn language id for the code browser and diffs.
  *
- * DiffFile's built-in getLang() only peels the extension (`foo.rs` → `rs`),
- * but hljs registers `rust` not `rs`. We normalize common cases; unknown
- * extensions pass through (hljs falls back to highlightAuto if unregistered).
+ * limn's registry is smaller than highlight.js and uses its own canonical
+ * names (rs, ts, py, rb, md, make, docker, ...). Map common extensions to
+ * those ids; unknown extensions fall back to plain instead of guessing.
  */
 
 const EXT_TO_LANG: Record<string, string> = {
   // JS / TS family
-  js: 'javascript',
-  mjs: 'javascript',
-  cjs: 'javascript',
+  js: 'js',
+  mjs: 'js',
+  cjs: 'js',
   jsx: 'jsx',
-  ts: 'typescript',
-  mts: 'typescript',
-  cts: 'typescript',
+  ts: 'ts',
+  mts: 'ts',
+  cts: 'ts',
   tsx: 'tsx',
   // systems / systems-y
-  rs: 'rust',
+  rs: 'rs',
   go: 'go',
   c: 'c',
   h: 'c',
@@ -26,27 +26,24 @@ const EXT_TO_LANG: Record<string, string> = {
   cxx: 'cpp',
   hpp: 'cpp',
   hh: 'cpp',
-  m: 'objectivec',
-  mm: 'objectivec',
+  zig: 'zig',
+  dart: 'dart',
+  swift: 'swift',
   // JVM / .NET
   java: 'java',
-  kt: 'kotlin',
-  kts: 'kotlin',
+  kt: 'kt',
+  kts: 'kt',
   scala: 'scala',
   groovy: 'groovy',
-  gradle: 'gradle',
-  cs: 'csharp',
-  fs: 'fsharp',
-  fsx: 'fsharp',
+  gradle: 'groovy',
+  cs: 'cs',
   // scripting
-  py: 'python',
-  pyi: 'python',
-  pyw: 'python',
-  rb: 'ruby',
-  rake: 'ruby',
+  py: 'py',
+  pyi: 'py',
+  pyw: 'py',
+  rb: 'rb',
+  rake: 'rb',
   php: 'php',
-  pl: 'perl',
-  pm: 'perl',
   lua: 'lua',
   r: 'r',
   // shells
@@ -56,84 +53,105 @@ const EXT_TO_LANG: Record<string, string> = {
   fish: 'bash',
   ps1: 'powershell',
   psm1: 'powershell',
+  bat: 'bat',
+  cmd: 'bat',
   // web / markup
-  html: 'xml',
-  htm: 'xml',
-  xhtml: 'xml',
+  html: 'html',
+  htm: 'html',
+  xhtml: 'html',
   xml: 'xml',
   svg: 'xml',
   css: 'css',
   scss: 'scss',
   sass: 'scss',
-  less: 'less',
+  less: 'scss',
   vue: 'vue',
   svelte: 'svelte',
   svx: 'svelte',
+  astro: 'astro',
   // data / config
   json: 'json',
   jsonc: 'json',
   json5: 'json',
   yml: 'yaml',
   yaml: 'yaml',
-  toml: 'ini',
+  toml: 'toml',
   ini: 'ini',
   conf: 'ini',
   cfg: 'ini',
-  env: 'bash',
-  properties: 'properties',
+  env: 'ini',
+  properties: 'ini',
   // docs
-  md: 'markdown',
-  mdx: 'markdown',
-  markdown: 'markdown',
-  rst: 'markdown',
+  md: 'md',
+  mdx: 'md',
+  markdown: 'md',
+  rst: 'md',
+  tex: 'tex',
+  latex: 'tex',
+  typ: 'typst',
+  mmd: 'mermaid',
   // other
   sql: 'sql',
   graphql: 'graphql',
   gql: 'graphql',
-  proto: 'protobuf',
+  proto: 'proto',
   nix: 'nix',
   tf: 'hcl',
   hcl: 'hcl',
-  dockerfile: 'dockerfile',
+  nginx: 'nginx',
+  prisma: 'prisma',
+  sol: 'solidity',
+  gleam: 'gleam',
+  wgsl: 'wgsl',
+  vert: 'glsl',
+  frag: 'glsl',
+  http: 'http',
+  log: 'log',
+  regex: 'regex',
+  dockerfile: 'docker',
   cmake: 'cmake',
-  mk: 'makefile',
-  make: 'makefile',
-  swift: 'swift',
-  dart: 'dart',
-  ex: 'elixir',
-  exs: 'elixir',
-  erl: 'erlang',
-  hs: 'haskell',
-  lhs: 'haskell',
-  clj: 'clojure',
-  cljs: 'clojure',
-  elm: 'elm',
-  zig: 'plaintext', // not always in hljs; avoid bad auto on noise
-  wasm: 'wasm',
-  wat: 'lisp',
+  mk: 'make',
+  make: 'make',
   diff: 'diff',
   patch: 'diff',
+  // languages limn does not ship
+  m: 'plain',
+  mm: 'plain',
+  fs: 'plain',
+  fsx: 'plain',
+  pl: 'plain',
+  pm: 'plain',
+  ex: 'plain',
+  exs: 'plain',
+  erl: 'plain',
+  hs: 'plain',
+  lhs: 'plain',
+  clj: 'plain',
+  cljs: 'plain',
+  elm: 'plain',
+  wasm: 'plain',
+  wat: 'plain',
 };
 
 const BASENAME_TO_LANG: Record<string, string> = {
-  dockerfile: 'dockerfile',
-  containerfile: 'dockerfile',
-  makefile: 'makefile',
-  gnumakefile: 'makefile',
+  dockerfile: 'docker',
+  containerfile: 'docker',
+  makefile: 'make',
+  gnumakefile: 'make',
   'cmakelists.txt': 'cmake',
-  'cargo.toml': 'ini',
-  'cargo.lock': 'ini',
+  'cargo.toml': 'toml',
+  'cargo.lock': 'toml',
   'go.mod': 'go',
-  'go.sum': 'go',
-  gemfile: 'ruby',
-  rakefile: 'ruby',
-  podfile: 'ruby',
-  brewfile: 'ruby',
+  'go.sum': 'plain',
+  gemfile: 'rb',
+  rakefile: 'rb',
+  podfile: 'rb',
+  brewfile: 'rb',
   procfile: 'yaml',
-  '.gitignore': 'plaintext',
-  '.dockerignore': 'plaintext',
-  '.env': 'bash',
-  '.env.example': 'bash',
+  '.gitignore': 'plain',
+  '.dockerignore': 'plain',
+  '.env': 'ini',
+  '.env.example': 'ini',
   '.eslintrc': 'json',
   '.prettierrc': 'json',
   'tsconfig.json': 'json',
@@ -142,10 +160,10 @@ const BASENAME_TO_LANG: Record<string, string> = {
 };
 
 /**
- * Resolve a lowlight/hljs language id from a repo-relative path.
+ * Resolve a limn language id from a repo-relative path.
  */
 export function langFromPath(path: string | null | undefined): string {
-  if (!path) return 'plaintext';
+  if (!path) return 'plain';
   const normalized = path.replace(/\\/g, '/');
   const base = normalized.split('/').pop() ?? '';
   const baseLower = base.toLowerCase();
@@ -155,13 +173,13 @@ export function langFromPath(path: string | null | undefined): string {
   }
 
   // e.g. Dockerfile.dev, Makefile.am
-  if (/^dockerfile(\.|$)/i.test(base)) return 'dockerfile';
-  if (/^makefile(\.|$)/i.test(base)) return 'makefile';
+  if (/^dockerfile(\.|$)/i.test(base)) return 'docker';
+  if (/^makefile(\.|$)/i.test(base)) return 'make';
 
   const dot = baseLower.lastIndexOf('.');
   if (dot <= 0 || dot === baseLower.length - 1) {
-    return 'plaintext';
+    return 'plain';
   }
   const ext = baseLower.slice(dot + 1);
-  return EXT_TO_LANG[ext] ?? ext;
+  return EXT_TO_LANG[ext] ?? 'plain';
 }

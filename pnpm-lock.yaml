@@ -8,9 +8,6 @@ importers:
 
   .:
     dependencies:
-      '@git-diff-view/lowlight':
-        specifier: 0.0.30
-        version: 0.0.30
       '@git-diff-view/react':
         specifier: ^0.0.30
         version: 0.0.30(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -29,15 +26,9 @@ importers:
       github-markdown-css:
         specifier: ^5.9.0
         version: 5.9.0
-      highlight.js:
-        specifier: ^11.11.1
-        version: 11.11.1
-      highlightjs-svelte:
-        specifier: ^1.0.6
-        version: 1.0.6
-      lowlight:
-        specifier: ^3.3.0
-        version: 3.3.0
+      limn-hl:
+        specifier: ^0.2.1
+        version: 0.2.1
       lucide-react:
         specifier: ^0.511.0
         version: 0.511.0(react@19.2.7)
@@ -1116,9 +1107,6 @@ packages:
     resolution: {integrity: sha512-Xwwo44whKBVCYoliBQwaPvtd/2tYFkRQtXDWj1nackaV2JPXx3L0+Jvd8/qCJ2p+ML0/XVkJ2q+Mr+UVdpJK5w==}
     engines: {node: '>=12.0.0'}
 
-  highlightjs-svelte@1.0.6:
-    resolution: {integrity: sha512-aXuBPz8df3sOXg90q8rRcBLyxIR8ozPU39a6tJ2rpJUjjd9brRIr55aC0IccW4gsPhQxZ+B3rFugdXsg9/ckDw==}
-
   import-fresh@2.0.0:
     resolution: {integrity: sha512-eZ5H8rcgYazHbKC3PG4ClHNykCSxtAhxSSEM+2mb+7evD2CKF5V7c0dNum7AdpDh0ZdICwZY9sRSn8f+KH96sg==}
     engines: {node: '>=4'}
@@ -1244,6 +1232,9 @@ packages:
   lightningcss@1.32.0:
     resolution: {integrity: sha512-NXYBzinNrblfraPGyrbPoD19C1h9lfI/1mzgWYvXUTe414Gz/X1FD2XBZSZM7rRTrMA8JL3OtAaGifrIKhQ5yQ==}
     engines: {node: '>= 12.0.0'}
+
+  limn-hl@0.2.1:
+    resolution: {integrity: sha512-F5p381lu/s4B2URTPSXPQ7tOH7RiBQ9MKv/Nvb2FV2MGxy5QAxHBL95B9N97RAB/vv/3itMPKvUXggbA+kyHgQ==}
 
   lines-and-columns@1.2.4:
     resolution: {integrity: sha512-7ylylesZQ/PV29jhEDl3Ufjo6ZX7gCqJr5F7PKrqc93v7fzSymt1BpwEU8nAUXs8qzzvqhbjhK5QZg6Mt/HkBg==}
@@ -2544,8 +2535,6 @@ snapshots:
 
   highlight.js@11.11.1: {}
 
-  highlightjs-svelte@1.0.6: {}
-
   import-fresh@2.0.0:
     dependencies:
       caller-path: 2.0.0
@@ -2637,6 +2626,8 @@ snapshots:
       lightningcss-linux-x64-musl: 1.32.0
       lightningcss-win32-arm64-msvc: 1.32.0
       lightningcss-win32-x64-msvc: 1.32.0
+
+  limn-hl@0.2.1: {}
 
   lines-and-columns@1.2.4: {}
 

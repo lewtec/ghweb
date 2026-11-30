@@ -20,6 +20,12 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, 'src'),
+      // @git-diff-view imports its default highlighter at module load; point it
+      // at our limn shim so lowlight/highlight.js never enter the bundle.
+      '@git-diff-view/lowlight': path.resolve(
+        __dirname,
+        'src/lib/limnHighlighter.ts',
+      ),
     },
   },
   server: {

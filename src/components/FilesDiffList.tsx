@@ -18,6 +18,7 @@ import { DiffParseError } from '@/components/DiffParseError';
 import { cn } from '@/lib/cls';
 import { normalizeGithubPatch, patchFileNames } from '@/lib/githubPatch';
 import { buildDiffFile } from '@/lib/buildDiffFile';
+import { limnDiffHighlighter } from '@/lib/limnHighlighter';
 import { githubBlobUrl } from '@/lib/permalinks';
 
 type Props = {
@@ -58,6 +59,7 @@ function SafeDiffView({
   return (
     <DiffView
       diffFile={diffFile}
+      registerHighlighter={limnDiffHighlighter}
       diffViewMode={mode === 'split' ? DiffModeEnum.Split : DiffModeEnum.Unified}
       diffViewTheme={theme}
       diffViewWrap={false}

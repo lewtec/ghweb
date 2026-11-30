@@ -4,6 +4,7 @@
  */
 import { DiffFile } from '@git-diff-view/react';
 import { langFromPath } from '@/lib/diffLang';
+import { limnDiffHighlighter } from '@/lib/limnHighlighter';
 import type { ResolvedTheme } from '@/lib/theme';
 
 export type BuiltDiffFile = {
@@ -20,7 +21,7 @@ export function buildDiffFile(input: {
   theme: ResolvedTheme;
 }): BuiltDiffFile {
   try {
-    // Prefer new path for renames; map extension → hljs id (rs→rust, etc.)
+    // Prefer new path for renames; map extension → limn language id.
     const lang = langFromPath(input.newName || input.oldName || input.path);
     const file = new DiffFile(
       input.oldName,
@@ -32,8 +33,10 @@ export function buildDiffFile(input: {
       lang,
     );
     file.initTheme(input.theme);
-    // init() = initRaw (compose content from hunks) + initSyntax (lowlight, all langs)
-    file.init();
+    // Register limn explicitly so call sites do not depend on the Vite alias
+    // (the alias exists to keep lowlight/highlight.js out of the bundle).
+    file.initRaw();
+    file.initSyntax({ registerHighlighter: limnDiffHighlighter });
     file.buildSplitDiffLines();
     file.buildUnifiedDiffLines();
     if (file.unifiedLineLength === 0 && file.splitLineLength === 0) {

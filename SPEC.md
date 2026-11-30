@@ -280,8 +280,8 @@ Use the shared `ExternalLink` component (or equivalent) so this is not forgotten
 | Dates | `Intl` first; date-fns only if needed | Prefer zero dep |
 | className merge | clsx (+ tailwind-merge if needed) | |
 | Long file lists / huge blobs | @tanstack/react-virtual | Code browser + large diffs if lib doesn’t virtualize enough |
-| Syntax highlight (diffs) | **Built-in lowlight** via `@git-diff-view` (`diffViewHighlight` + path→lang map) | Full hljs grammar set (`createLowlight(all)`); not shiki |
-| Syntax highlight (code browser) | Phase: plain first; **shiki** later if needed | Don’t block v1 |
+| Syntax highlight (diffs) | **limn** (`limn-hl`) as a drop-in `@git-diff-view/lowlight` replacement (Vite alias + path→lang map) | Lexical, fast, 59 languages; no hljs |
+| Syntax highlight (code browser) | **limn** (`limn-hl`) | Same tokenizer and GitHub palettes, split per line for permalinks |
 
 **Write our own** (product glue, GitHub-specific, thin wrappers):
 

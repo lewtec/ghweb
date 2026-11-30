@@ -7,14 +7,13 @@ describe('highlightFileToLines', () => {
       '\n',
     );
     const { lines, lang } = highlightFileToLines(code, 'src/a.ts');
-    expect(lang).toBe('typescript');
+    expect(lang).toBe('ts');
     expect(lines).toHaveLength(4);
-    expect(lines.some((l) => l.includes('hljs') || l.includes('const'))).toBe(
-      true,
-    );
+    expect(lines.some((l) => l.includes('limn-kwd'))).toBe(true);
+    expect(lines.some((l) => l.includes('hljs'))).toBe(false);
   });
 
-  it('highlights svelte (registered third-party grammar)', () => {
+  it('highlights svelte (built into limn)', () => {
     const code = [
       '<script>',
       '  let count = 0;',
@@ -24,8 +23,6 @@ describe('highlightFileToLines', () => {
     const { lang, lines } = highlightFileToLines(code, 'Counter.svelte');
     expect(lang).toBe('svelte');
     expect(lines).toHaveLength(4);
-    expect(lines.some((l) => l.includes('hljs') || l.includes('script'))).toBe(
-      true,
-    );
+    expect(lines.some((l) => l.includes('limn-'))).toBe(true);
   });
 });
