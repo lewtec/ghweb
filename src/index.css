@@ -531,3 +531,57 @@ select.opacity-100 option {
 .limn-err {
   color: var(--limn-err);
 }
+
+/*
+ * `@git-diff-view` forces `color` on every `.diff-line-syntax-raw` descendant
+ * at specificity (0,3,0), which beats the single-class token rules above and
+ * makes diffs render flat. Re-assert the palette at (0,4,0) inside diffs.
+ */
+.diff-tailwindcss-wrapper .diff-style-root .diff-line-syntax-raw .limn-kwd {
+  color: var(--limn-kwd);
+}
+.diff-tailwindcss-wrapper .diff-style-root .diff-line-syntax-raw .limn-type {
+  color: var(--limn-type);
+}
+.diff-tailwindcss-wrapper .diff-style-root .diff-line-syntax-raw .limn-const {
+  color: var(--limn-const);
+}
+.diff-tailwindcss-wrapper .diff-style-root .diff-line-syntax-raw .limn-num {
+  color: var(--limn-num);
+}
+.diff-tailwindcss-wrapper .diff-style-root .diff-line-syntax-raw .limn-str {
+  color: var(--limn-str);
+}
+.diff-tailwindcss-wrapper .diff-style-root .diff-line-syntax-raw .limn-esc {
+  color: var(--limn-esc);
+}
+.diff-tailwindcss-wrapper .diff-style-root .diff-line-syntax-raw .limn-cmnt {
+  color: var(--limn-cmnt);
+}
+.diff-tailwindcss-wrapper .diff-style-root .diff-line-syntax-raw .limn-func {
+  color: var(--limn-func);
+}
+.diff-tailwindcss-wrapper .diff-style-root .diff-line-syntax-raw .limn-var {
+  color: var(--limn-var);
+}
+.diff-tailwindcss-wrapper .diff-style-root .diff-line-syntax-raw .limn-prop {
+  color: var(--limn-prop);
+}
+.diff-tailwindcss-wrapper .diff-style-root .diff-line-syntax-raw .limn-oper {
+  color: var(--limn-oper);
+}
+.diff-tailwindcss-wrapper .diff-style-root .diff-line-syntax-raw .limn-punct {
+  color: var(--limn-punct);
+}
+.diff-tailwindcss-wrapper .diff-style-root .diff-line-syntax-raw .limn-section {
+  color: var(--limn-section);
+}
+.diff-tailwindcss-wrapper .diff-style-root .diff-line-syntax-raw .limn-ins {
+  color: var(--limn-ins);
+}
+.diff-tailwindcss-wrapper .diff-style-root .diff-line-syntax-raw .limn-del {
+  color: var(--limn-del);
+}
+.diff-tailwindcss-wrapper .diff-style-root .diff-line-syntax-raw .limn-err {
+  color: var(--limn-err);
+}
