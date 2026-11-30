@@ -14,7 +14,7 @@ import type {
   SyntaxNode,
 } from '@git-diff-view/react';
 
-export const limnRegistry = all();
+const limnRegistry = all();
 
 export function limnTokens(code: string, lang: string): Token[] {
   return limnRegistry.tokenize(
