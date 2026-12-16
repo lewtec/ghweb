@@ -19,8 +19,8 @@ mise run dev
 Paste a PAT at the login screen (`sessionStorage`, per tab).
 
 ```bash
-mise run format        # workspaced codebase format
-mise run lint          # workspaced codebase lint
+mise run format        # modot codebase format
+mise run lint          # modot codebase lint
 mise run typecheck
 mise run test
 mise run build

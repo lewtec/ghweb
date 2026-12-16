@@ -328,8 +328,8 @@ Checked-in artifacts:
 | `mise run codegen:schema` | Introspect `api.github.com/graphql` (token from env, e.g. `GITHUB_TOKEN` / `gh auth token`) → write `schema/github.graphql` |
 | `mise run codegen:relay` | `relay-compiler` |
 | `mise run codegen` | **depends on `codegen:*`** (runs all codegen subtasks, including schema + relay) |
-| `mise run fmt` / `format` | **`workspaced codebase format`** (repo root; same as other LEWTEC/own projects) |
-| `mise run lint` | **`workspaced codebase lint`** (path defaults per workspaced; configure via workspaced, not ad-hoc prettier/eslint scripts) |
+| `mise run fmt` / `format` | **`modot codebase format`** (repo root; same as other LEWTEC/own projects) |
+| `mise run lint` | **`modot codebase lint`** (path defaults per modot; configure via modot, not ad-hoc prettier/eslint scripts) |
 | `mise run typecheck` | `tsc --noEmit` |
 | `mise run test` | vitest |
 | `mise run build` | depends `codegen:relay` + `typecheck`, then vite build |
@@ -362,11 +362,11 @@ Day-to-day after editing queries only: prefer **`mise run codegen:relay`** (no n
 
 **CI note:** `mise run ci` is offline (no schema introspect). Schema refresh job alone hits the network.
 
-**Format / lint** are not hand-rolled Prettier/ESLint mise one-liners — they go through **workspaced** so tool versions and rules stay consistent with the rest of the workspace. Project still has ESLint/Prettier (or whatever workspaced configures) as the engines; invocation is always:
+**Format / lint** are not hand-rolled Prettier/ESLint mise one-liners — they go through **modot** so tool versions and rules stay consistent with the rest of the workspace. Project still has ESLint/Prettier (or whatever modot configures) as the engines; invocation is always:
 
 ```bash
-workspaced codebase format
-workspaced codebase lint
+modot codebase format
+modot codebase lint
 ```
 
 **No husky** — do not auto-format on commit; CI enforces; agents/humans run `mise run format` / `lint` / `codegen` deliberately (don’t format unrelated files).
@@ -392,9 +392,9 @@ v1 should not need REST for the core loop. When later features need it (Actions,
 
 | Piece | Choice |
 |-------|--------|
-| Format entrypoint | **`workspaced codebase format`** (`mise run format`) |
-| Lint entrypoint | **`workspaced codebase lint`** (`mise run lint`) |
-| Engines (via workspaced) | ESLint (+ typescript-eslint, eslint-plugin-relay as needed), Prettier — pinned/configured the workspaced way, not duplicate one-off scripts |
+| Format entrypoint | **`modot codebase format`** (`mise run format`) |
+| Lint entrypoint | **`modot codebase lint`** (`mise run lint`) |
+| Engines (via modot) | ESLint (+ typescript-eslint, eslint-plugin-relay as needed), Prettier — pinned/configured the modot way, not duplicate one-off scripts |
 | Unit | Vitest + Testing Library |
 | E2E | Playwright **later** (not day 0) |
 | CI | GitHub Actions: `mise run ci` on PR/push; separate schema-refresh workflow |
@@ -567,7 +567,7 @@ Decisions locked in the 2026-07 grill session:
 14. Multi-host via API baseUrl on each account (default api.github.com); CORS honesty for GHE  
 24. Account switcher: avatar menu + `/switch` autocomplete; Add activates + full refresh; migrate legacy session PAT upward  
 15. Dual license AGPL + commercial; CLA with relicense grant  
-16. mise: `codegen:schema`, `codegen:relay`, `codegen`→`codegen:*`; `format`/`lint` → **workspaced codebase format/lint**; `ci`; weekly schema PR; **no husky**  
+16. mise: `codegen:schema`, `codegen:relay`, `codegen`→`codegen:*`; `format`/`lint` → **modot codebase format/lint**; `ci`; weekly schema PR; **no husky**  
 17. Diff UI: `@git-diff-view/react` (confirmed); library vs own split per §8.2
 18. External links open in a **new tab**
 19. PR **Files** tab is full-width
