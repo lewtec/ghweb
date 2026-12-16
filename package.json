@@ -18,7 +18,7 @@
     "@tanstack/react-router": "^1.120.0",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
-    "dompurify": "^3.4.12",
+    "dompurify": "^3.4.17",
     "github-markdown-css": "^5.9.0",
     "limn-hl": "^0.2.1",
     "lucide-react": "^0.511.0",
