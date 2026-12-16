@@ -1,6 +1,7 @@
 [tools]
 node = "24"
 pnpm = "11.22.0"
+"github:lewtec/modot" = "0.20.4"
 
 [env]
 _.path = ["./node_modules/.bin"]
@@ -22,15 +23,15 @@ description = "All codegen (codegen:*)"
 depends = ["codegen:*"]
 
 [tasks.format]
-description = "Format via workspaced"
-run = "workspaced codebase format"
+description = "Format via modot"
+run = "modot codebase format"
 
 [tasks.fmt]
-run = "workspaced codebase format"
+run = "modot codebase format"
 
 [tasks.lint]
-description = "Lint via workspaced"
-run = "workspaced codebase lint"
+description = "Lint via modot"
+run = "modot codebase lint"
 
 [tasks.typecheck]
 description = "TypeScript check"
